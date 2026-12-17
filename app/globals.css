@@ -1,0 +1,4 @@
+@import "tailwindcss";
+:root{--olive:#533416;--olive2:#607938;--orange:#ce7f20;--cream:#eedfc7;--ink:#292817}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{text-decoration:none;color:inherit}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700}.btn-primary{background:var(--orange);color:#211b0d}.btn-outline{border:1px solid currentColor}.card{background:#fff9ef;border:1px solid #e2d0b2;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #53341612}.input{width:100%;border:1px solid #d9c9ad;border-radius:12px;background:white;padding:12px 14px;color:#282414}.section-title{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;letter-spacing:-.04em}

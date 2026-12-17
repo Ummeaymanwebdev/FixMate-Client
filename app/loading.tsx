@@ -1,0 +1,1 @@
+export default function Loading(){return <div className='container grid min-h-[45vh] place-items-center'><div className='h-10 w-10 animate-spin rounded-full border-4 border-[#d8c9ae] border-t-[#ce7f20]'/></div>}
