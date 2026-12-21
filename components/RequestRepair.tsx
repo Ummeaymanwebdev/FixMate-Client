@@ -37,6 +37,7 @@ export default function RequestRepair({ serviceId, technicianEmail }: { serviceI
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     if (f.problemDescription.trim().length < 20) return toast.error("Describe the problem in at least 20 characters");
     setBusy(true);
     try {
