@@ -1,6 +1,27 @@
 import Link from "next/link";import {ArrowRight,ShieldCheck,Zap,CreditCard,Headphones,Smartphone,Laptop,Snowflake,Refrigerator as Fridge,Tv,WashingMachine,Plug,MoreHorizontal,Search} from "lucide-react";import ServiceCard from "@/components/ServiceCard";
 const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:5000/api";
-async function featured(){try{const r=await fetch(`${API}/services?limit=6&sort=newest`,{next:{revalidate:60}});return (await r.json()).services?.slice(0,6)||[]}catch{return []}}
+async function featured() {
+  try {
+    const response = await fetch(
+      `${API}/services?limit=6&sort=newest`,
+      { next: { revalidate: 60 } }
+    );
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.services)) {
+      return [];
+    }
+
+    return data.services.slice(0, 6);
+  } catch {
+    return [];
+  }
+}
 const cats:any=[["Smartphone",Smartphone],["Laptop & PC",Laptop],["AC",Snowflake],["Refrigerator",Fridge],["TV",Tv],["Washing Machine",WashingMachine],["Electrical",Plug],["More Services",MoreHorizontal]];
 export default async function Home(){const services=await featured();return <div className="overflow-hidden">
 <section className="bg-[#eedfc7]"><div className="container grid min-h-[455px] items-center gap-8 py-12 lg:grid-cols-[1fr_1.05fr]"><div><span className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#607938]/15 px-4 py-2 text-sm font-bold text-[#3c4b24]"><ShieldCheck size={17}/> Trusted by 50K+ Customers</span><h1 className="max-w-[620px] text-5xl font-black leading-[1.06] tracking-[-.055em] sm:text-6xl">Fix Your Devices &amp; Home Appliances with <span className="text-[#ce7f20]">FixMate</span></h1><p className="mt-5 max-w-lg text-lg leading-8 text-[#514936]">Book verified technicians for all your repair needs — quickly, safely, and hassle-free.</p><form action="/services" className="mt-7 flex max-w-[690px] items-center rounded-full bg-white p-2 shadow-lg"><Search className="ml-3 shrink-0"/><input name="search" placeholder="Search for services (e.g. AC repair, laptop service...)" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm outline-none"/><button className="btn btn-primary">Search <ArrowRight size={17}/></button></form></div><div className="relative"><img src="https://i.ibb.co.com/1GcwJ4Sw/Fix-Mate-Hero-Banner.png"
