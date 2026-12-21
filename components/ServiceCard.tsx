@@ -26,9 +26,13 @@ export default function ServiceCard({ service: s }: { service: Service }) {
   decoding="async"
   className="h-full w-full object-cover"
   onError={(e) => {
-    e.currentTarget.src =
-      "https://placehold.co/600x400?text=Service+Image";
-  }}
+  const fallbackImage =
+    "https://placehold.co/600x400?text=Service+Image";
+
+  if (e.currentTarget.src !== fallbackImage) {
+    e.currentTarget.src = fallbackImage;
+  }
+}}
 />
         <span className="absolute left-3 top-3 rounded-full bg-[#ce7f20] px-3 py-1 text-xs font-bold">
           {s.category}
