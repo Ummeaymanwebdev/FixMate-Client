@@ -4,8 +4,21 @@ export async function api(path: string, opts: RequestInit = {}, token?: string) 
   const h = new Headers(opts.headers);
   if (opts.body) h.set("Content-Type", "application/json");
   if (token) h.set("Authorization", `Bearer ${token}`);
-  const r = await fetch(API + path, { ...opts, headers: h, cache: "no-store" });
-  const d = await r.json().catch(() => ({ message: "Server error" }));
+  let r: Response;
+
+try {
+  r = await fetch(API + path, {
+    ...opts,
+    headers: h,
+    cache: "no-store",
+  });
+} catch {
+  throw new Error("Unable to connect to the server. Please try again.");
+}
+
+const d = await r.json().catch(() => ({
+  message: "Invalid server response",
+}));
   if (!r.ok) throw new Error(d.message || "Request failed");
   return d;
 }
