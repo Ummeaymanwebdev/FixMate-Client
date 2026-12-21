@@ -35,6 +35,7 @@ export default function ServiceForm({
     }
   }
   async function submit(e: React.FormEvent) {
+    if (busy || uploading) return;
     e.preventDefault();
     if (!v.image) return toast.error("Please upload a service image");
     setBusy(true);
