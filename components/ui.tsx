@@ -1,8 +1,8 @@
 "use client";
-import { ReactNode } from "react";
+import { ReactNode, JSX } from "react";
 import { STATUS_STYLE } from "@/lib/constants";
 
-export function StatusBadge({ value }: { value: string }) {
+export function StatusBadge({ value }: { value: string }): React.JSX.Element {
   return (
     <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLE[value] || "bg-gray-100 text-gray-600"}`}>
       {value}
@@ -93,7 +93,7 @@ const ROLE_STYLE: Record<string, string> = {
   technician: "bg-amber-100 text-amber-700",
   admin: "bg-purple-100 text-purple-700",
 };
-export function RoleBadge({ role }: { role: string }) {
+export function RoleBadge({ role }: { role: string }): React.JSX.Element {
   return (
     <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize ${ROLE_STYLE[role] || "bg-gray-100 text-gray-600"}`}>
       {role}
