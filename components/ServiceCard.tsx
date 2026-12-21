@@ -20,15 +20,16 @@ export default function ServiceCard({ service: s }: { service: Service }) {
     <article className="card flex h-full flex-col">
       <div className="relative h-48 bg-[#e4d5ba]">
         <img
-          src={s.image}
-          alt={s.title}
-          className="h-full w-full object-cover"
-          onError={(e) => {
-            e.currentTarget.src =
-              "https://placehold.co/600x400?text=AC+Service";
-          }}
-        />
-
+  src={s.image}
+  alt={s.title}
+  loading="lazy"
+  decoding="async"
+  className="h-full w-full object-cover"
+  onError={(e) => {
+    e.currentTarget.src =
+      "https://placehold.co/600x400?text=Service+Image";
+  }}
+/>
         <span className="absolute left-3 top-3 rounded-full bg-[#ce7f20] px-3 py-1 text-xs font-bold">
           {s.category}
         </span>
