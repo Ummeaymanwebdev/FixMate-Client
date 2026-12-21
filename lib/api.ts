@@ -19,9 +19,14 @@ export async function getToken() {
   if (cache && Date.now() < cache.exp) return cache.token;
   const r = await fetch("/api/token", { cache: "no-store" });
   if (!r.ok) throw new Error("Please sign in");
-  const { token } = await r.json();
-  cache = { token, exp: Date.now() + 30 * 60 * 1000 };
-  return token as string;
+  const data = await r.json();
+
+if (typeof data.token !== "string" || !data.token) {
+  throw new Error("Invalid authentication token");
+}
+
+cache = { token: data.token, exp: Date.now() + 30 * 60 * 1000 };
+return data.token;
 }
 
 // authenticated call: gets the token, then calls the API
