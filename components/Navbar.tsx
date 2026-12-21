@@ -40,6 +40,20 @@ export default function Navbar() {
     setOpen(false);
     setMenu(false);
   }, [path]);
+useEffect(() => {
+  const handleEscape = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setOpen(false);
+      setMenu(false);
+    }
+  };
+
+  document.addEventListener("keydown", handleEscape);
+
+  return () => {
+    document.removeEventListener("keydown", handleEscape);
+  };
+}, []); 
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
