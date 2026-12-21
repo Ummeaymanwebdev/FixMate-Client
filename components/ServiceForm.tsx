@@ -26,9 +26,11 @@ export default function ServiceForm({
     try {
       set("image", await uploadImage(file));
       toast.success("Image uploaded");
-    } catch (e: any) {
-      toast.error(e.message);
-    } finally {
+    } catch (e: unknown) {
+  toast.error(
+    e instanceof Error ? e.message : "Image upload failed"
+  );
+} finally {
       setUploading(false);
     }
   }
@@ -38,9 +40,11 @@ export default function ServiceForm({
     setBusy(true);
     try {
       await onSubmit(v);
-    } catch (err: any) {
-      toast.error(err.message);
-    } finally {
+    } catch (err: unknown) {
+  toast.error(
+    err instanceof Error ? err.message : "Failed to save service"
+  );
+} finally {
       setBusy(false);
     }
   }
