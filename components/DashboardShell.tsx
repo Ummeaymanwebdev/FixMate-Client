@@ -48,13 +48,18 @@ const MENU: Record<string, MenuItem[]> = {
 };
 
 // Dashboard layout: collapsible sidebar + top bar (no public navbar/footer)
+type DashboardUser = {
+  name: string;
+  image?: string | null;
+};
+
 export default function DashboardShell({
   role,
   user,
   children,
 }: {
   role: string;
-  user: any;
+  user: DashboardUser;
   children: React.ReactNode;
 }) {
   const path = usePathname();
