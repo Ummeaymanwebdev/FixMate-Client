@@ -2,8 +2,19 @@ export const categories = ["Smartphone", "Laptop & PC", "AC", "Refrigerator", "T
 export const modes = ["Home Visit", "Shop Drop-off"];
 // Stripe charges in USD, so every price in the app is shown in USD
 export const money = (n: number) => `$${Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-export const fmtDate = (d?: string | Date) =>
-  d ? new Date(d).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "-";
+export const fmtDate = (d?: string | Date) => {
+  if (!d) return "-";
+
+  const date = new Date(d);
+
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
 export const STATUS_STYLE: Record<string, string> = {
   requested: "bg-blue-100 text-blue-700",
   accepted: "bg-indigo-100 text-indigo-700",
