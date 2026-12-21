@@ -6,7 +6,7 @@ import { money } from "@/lib/constants";
 
 interface Service {
   _id: string;
-  image: string;
+  image?: string;
   title: string;
   category: string;
   description: string;
@@ -20,7 +20,7 @@ export default function ServiceCard({ service: s }: { service: Service }) {
     <article className="card flex h-full flex-col">
       <div className="relative h-48 bg-[#e4d5ba]">
         <img
-  src={s.image}
+ src={s.image || "https://placehold.co/600x400?text=Service+Image"}
   alt={s.title}
   loading="lazy"
   decoding="async"
