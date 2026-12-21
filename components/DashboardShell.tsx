@@ -10,7 +10,8 @@ import { authClient } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import { Avatar, RoleBadge } from "@/components/ui";
 
-const MENU: Record<string, [string, string, any][]> = {
+type MenuItem = [string, string, React.ElementType]; 
+const MENU: Record<string, MenuItem[]> = {
   customer: [
     ["Overview", "/dashboard/customer", LayoutDashboard],
     ["My Bookings", "/dashboard/customer/bookings", ClipboardList],
@@ -38,7 +39,10 @@ export default function DashboardShell({ role, user, children }: { role: string;
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
 
-  const items = [...(MENU[role] || MENU.customer), ["Update Profile", "/dashboard/profile", UserRound] as [string, string, any]];
+  const items: MenuItem[] = [
+  ...(MENU[role] || MENU.customer),
+  ["Update Profile", "/dashboard/profile", UserRound],
+];
 
   async function signOut() {
     await authClient.signOut();
