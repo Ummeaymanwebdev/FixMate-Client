@@ -13,9 +13,11 @@ export function useApi<T = any>(path: string | null) {
     try {
       setData(await call(path));
       setError("");
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
+    } catch (e: unknown) {
+  setError(
+    e instanceof Error ? e.message : "Failed to load data"
+  );
+} finally {
       setLoading(false);
     }
   }, [path]);
