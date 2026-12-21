@@ -26,6 +26,8 @@ FixMate is a home appliance and device repair booking platform that connects cus
 - Lucide React
 - Sonner
 
+## Live link: https://fix-mate-client-one.vercel.app
+
 ## Installation
 
 Clone the repository:
